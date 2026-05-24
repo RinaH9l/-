@@ -1,0 +1,64 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4fa;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    padding: 2em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    margin-bottom: 2em;
+    background-color: white;
+    padding: 1em;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+section h2 {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.blogs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-blogs a {
+    color: black;
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding: 10px;
+    display: block;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.user-blogs a:hover {
+    background-color: #eeeeee;
+    text-decoration: underline;
+}
+
+
+.fa-edit {
+    color: #4a6ea9;
+    font-size: 1.2rem;
+    margin-left: 15px;
+    transition: all 0.3s ease;
+}
+
+.fa-edit:hover {
+    color: #3a5a8a;
+    transform: scale(1.1);
+}
+
+
+

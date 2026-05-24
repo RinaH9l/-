@@ -1,0 +1,34 @@
+{% extends 'blog/layout.html' %}
+{% load static %}
+
+{% block title %} Контакты {% endblock %}
+
+{% block static %}
+ <link rel="stylesheet" href="{% static 'blog/css/contacts.css' %}">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<div class="contacts-container">
+    <h1>👥 Наша команда</h1>
+    <div class="users-list">
+        {% for user in users %}
+        <div class="user-card" onclick="toggleUserDetails(this)">
+            <div class="user-info">
+                <span class="username">{{ user.username }}</span>
+                <span class="post-count">
+                    <i class="fas fa-file-alt"></i> {{ user.post_count }} постов
+                </span>
+            </div>
+
+            {% if user.email %}
+            <div class="user-email">
+                <i class="fas fa-envelope"></i> {{ user.email }}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

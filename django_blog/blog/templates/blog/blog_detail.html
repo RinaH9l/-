@@ -1,0 +1,105 @@
+{% extends 'blog/layout.html' %}
+{% load static %}
+
+{% block title %}{{ blog.title }}{% endblock %}
+
+{% block static %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'blog/css/blog_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if not exception %}
+        <div class="blog_detail">
+
+            <a class="btn btn-outline-primary btn-nav" href="{% url 'blog:index' %}" style="margin-bottom: 20px;">
+                <i class="fa fa-arrow-left"></i> К списку блогов
+            </a>
+
+
+            <a class="arrow btn btn-primary nav-left" href="{% url 'blog:blog_detail' pk=blog.id %}?post=prev" title="Предыдущая статья">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+
+
+            <div class="content">
+                <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="blog-image">
+
+                <h1 class="blog-title">{{ blog.title }}</h1>
+
+                <div class="blog_text">
+                    {{ blog.content|linebreaks }}
+                </div>
+
+                <div class="blog_info">
+                    <span><strong>Автор:</strong> {{ blog.author }}</span>
+                    <span><strong>Дата:</strong> {{ blog.date_published|date:"d.m.Y H:i" }}</span>
+                </div>
+            </div>
+
+
+            <div class="comments">
+                <h3 class="comment-title">
+                    <i class="fa fa-comments"></i>
+                    Комментарии ({{ comments.count }})
+                </h3>
+
+
+                {% if user.is_authenticated %}
+                    <div class="com_form">
+                        <form method="POST">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <i class="fa fa-paper-plane"></i> Отправить комментарий
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="auth-prompt">
+                        <p>
+                            <i class="fa fa-lock"></i>
+                            Чтобы оставить комментарий, <a href="{% url 'users:login' %}">войдите</a> или
+                            <a href="{% url 'users:register' %}">зарегистрируйтесь</a>.
+                        </p>
+                    </div>
+                {% endif %}
+
+
+                {% if comments %}
+                    {% for comment in comments %}
+                        <div class="comment">
+                            <div class="comment-header">
+                                <img src="{% static 'blog/img/user.png' %}" alt="Аватар" class="avatar">
+                                <span class="comment-author">{{ comment.author }}</span>
+                            </div>
+                            <div class="comment-content">{{ comment.content|linebreaks }}</div>
+                            <div class="comment-date">
+                                {{ comment.date_published|date:"d.m.Y в H:i" }}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no_comments">
+                        <i class="fa fa-comment-slash"></i>
+                        Пока нет комментариев. Будьте первым!
+                    </div>
+                {% endif %}
+            </div>
+
+
+            <a class="arrow btn btn-primary nav-right" href="{% url 'blog:blog_detail' pk=blog.id %}?post=next" title="Следующая статья">
+                <i class="fa fa-arrow-right"></i>
+            </a>
+        </div>
+    {% else %}
+
+        <div class="error">
+            <div class="alert alert-warning" style="text-align: center; padding: 20px; border-radius: 8px; background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb;">
+                <h4><i class="fa fa-exclamation-triangle"></i> Ошибка</h4>
+                <p>{{ exception }}</p>
+                <a href="{% url 'blog:index' %}" class="btn btn-primary">← Вернуться к списку</a>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
